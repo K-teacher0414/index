@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부엉이 독서병원 🦉</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap');
+
+:root{
+  --cream:#FFF8EC;
+  --paper:#FFFEFA;
+  --ink:#3A3042;
+  --ink-soft:#7A6F82;
+  --coral:#FF8FA3;
+  --coral-dark:#E8637A;
+  --orange:#FFB347;
+  --orange-dark:#E8933A;
+  --mint:#46C7BE;
+  --mint-dark:#2FA79E;
+  --lavender:#B399D4;
+  --highlight:#FFD23F;
+  --line:#EFE2C6;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 10%, #FFEFD5 0%, transparent 45%),
+    radial-gradient(circle at 90% 85%, #E9F8F6 0%, transparent 40%),
+    var(--cream);
+  font-family:'Gowun Dodum', sans-serif;
+  color:var(--ink);
+  display:flex;
+  justify-content:center;
+  padding:28px 14px 60px;
+}
+
+.display{font-family:'Jua', sans-serif;}
+
+.app{
+  width:100%;
+  max-width:480px;
+  position:relative;
+}
+
+/* ---------- clinic header ---------- */
+.clinic-sign{
+  text-align:center;
+  margin-bottom:18px;
+}
+.clinic-sign .badge-line{
+  display:inline-block;
+  font-family:'Jua',sans-serif;
+  font-size:13px;
+  color:var(--coral-dark);
+  background:#FFE7EC;
+  padding:4px 14px;
+  border-radius:999px;
+  margin-bottom:8px;
+  letter-spacing:1px;
+}
+.clinic-sign h1{
+  font-family:'Jua', sans-serif;
+  font-size:26px;
+  margin:0;
+  color:var(--ink);
+}
+.clinic-sign p{
+  margin:6px 0 0;
+  font-size:14px;
+  color:var(--ink-soft);
+}
+
+/* ---------- card base ---------- */
+.card{
+  background:var(--paper);
+  border-radius:26px;
+  border:2px solid var(--ink);
+  box-shadow:0 6px 0 var(--line), 0 14px 26px rgba(58,48,66,0.10);
+  padding:26px 22px;
+  position:relative;
+  overflow:hidden;
+}
+
+.tape{
+  position:absolute;
+  width:70px;height:26px;
+  background:repeating-linear-gradient(45deg, rgba(255,255,255,0.55) 0 6px, rgba(255,255,255,0.15) 6px 12px);
+  opacity:0.9;
+  box-shadow:0 2px 4px rgba(0,0,0,0.08);
+}
+.tape.coral{background-color:var(--coral);}
+.tape.mint{background-color:var(--mint);}
+.tape.orange{background-color:var(--orange);}
+.tape-tl{top:-10px;left:-14px;transform:rotate(-40deg);}
+.tape-tr{top:-10px;right:-14px;transform:rotate(40deg);}
+
+/* ---------- owl mascot ---------- */
+.owl-wrap{display:flex;justify-content:center;margin:6px 0 10px;}
+.owl-wrap svg{width:120px;height:120px;}
+
+/* ---------- start screen ---------- */
+#screen-start .intro-text{
+  text-align:center;
+  font-size:15px;
+  line-height:1.7;
+  color:var(--ink-soft);
+  margin:6px 0 20px;
+}
+.name-field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:20px;
+}
+.name-field label{
+  font-size:13px;
+  color:var(--ink-soft);
+  padding-left:6px;
+}
+.name-field input{
+  font-family:'Gowun Dodum', sans-serif;
+  font-size:16px;
+  padding:12px 16px;
+  border-radius:16px;
+  border:2px solid var(--line);
+  background:#FFFDF6;
+  outline:none;
+  color:var(--ink);
+}
+.name-field input:focus{border-color:var(--coral);}
+
+.btn{
+  font-family:'Jua', sans-serif;
+  font-size:16px;
+  letter-spacing:0.5px;
+  color:#fff;
+  background:var(--coral);
+  border:none;
+  border-radius:999px;
+  padding:14px 20px;
+  width:100%;
+  cursor:pointer;
+  box-shadow:0 5px 0 var(--coral-dark);
+  transition:transform .08s ease;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--coral-dark);}
+.btn.secondary{
+  background:var(--paper);
+  color:var(--ink);
+  border:2px solid var(--ink);
+  box-shadow:0 5px 0 var(--line);
+}
+.btn.secondary:active{box-shadow:0 1px 0 var(--line);}
+.btn.ghost{
+  background:transparent;
+  color:var(--ink-soft);
+  box-shadow:none;
+  font-family:'Gowun Dodum',sans-serif;
+  font-size:14px;
+  width:auto;
+  padding:8px 10px;
+}
+.btn.ghost:active{transform:none;}
+.btn:disabled{opacity:0.4;cursor:not-allowed;}
+
+/* ---------- progress ribbon ---------- */
+.progress-wrap{margin-bottom:16px;}
+.progress-top{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;color:var(--ink-soft);margin-bottom:6px;
+}
+.progress-track{
+  width:100%;height:12px;background:#F0E9D6;border-radius:999px;overflow:hidden;
+  border:1.5px solid var(--line);
+}
+.progress-fill{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg, var(--coral), var(--orange), var(--mint));
+  transition:width .35s ease;
+}
+
+/* ---------- quiz screen ---------- */
+.stage-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'Jua',sans-serif;font-size:12.5px;
+  padding:5px 12px;border-radius:999px;margin-bottom:14px;color:#fff;
+}
+.stage-pill.전{background:var(--coral);}
+.stage-pill.중{background:var(--orange-dark);}
+.stage-pill.후{background:var(--mint-dark);}
+
+.q-number{font-size:12px;color:var(--ink-soft);margin-bottom:4px;}
+.q-text{
+  font-size:18px;line-height:1.55;margin:0 0 22px;
+  min-height:78px;
+}
+
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:6px;}
+.opt-btn{
+  display:flex;align-items:center;gap:12px;
+  font-family:'Gowun Dodum',sans-serif;
+  font-size:15px;
+  text-align:left;
+  padding:13px 16px;
+  border-radius:18px;
+  border:2px solid var(--line);
+  background:#FFFDF6;
+  cursor:pointer;
+  transition:all .12s ease;
+}
+.opt-btn .em{font-size:22px;}
+.opt-btn:hover{border-color:var(--coral);background:#FFF3F5;}
+.opt-btn.selected{
+  border-color:var(--coral-dark);
+  background:#FFE7EC;
+  box-shadow:0 3px 0 var(--coral-dark);
+}
+
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;}
+
+/* ---------- result screen ---------- */
+.result-header{text-align:center;margin-bottom:6px;}
+.result-header .to{font-size:14px;color:var(--ink-soft);}
+.result-header h2{font-family:'Jua',sans-serif;font-size:20px;margin:2px 0 0;}
+
+.score-row{
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  margin:16px 0 6px;
+}
+.stamp{
+  font-family:'Jua',sans-serif;
+  width:104px;height:104px;border-radius:50%;
+  border:4px solid var(--coral-dark);
+  color:var(--coral-dark);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  font-size:14px;line-height:1.25;
+  transform:rotate(-9deg);
+  flex-shrink:0;
+  padding:6px;
+}
+.score-num{
+  font-family:'Jua',sans-serif;
+  font-size:34px;
+}
+.score-num span{font-size:16px;color:var(--ink-soft);}
+
+.section-title{
+  font-family:'Jua',sans-serif;
+  font-size:15px;
+  margin:22px 0 12px;
+  display:flex;align-items:center;gap:6px;
+}
+
+.cat-row{margin-bottom:14px;}
+.cat-top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;}
+.cat-top .label{display:flex;align-items:center;gap:6px;font-family:'Jua',sans-serif;}
+.cat-track{width:100%;height:14px;background:#F0E9D6;border-radius:999px;border:1.5px solid var(--line);overflow:hidden;}
+.cat-fill{height:100%;border-radius:999px;width:0%;transition:width 1s ease;}
+.cat-fill.전{background:var(--coral);}
+.cat-fill.중{background:var(--orange);}
+.cat-fill.후{background:var(--mint);}
+.cat-note{font-size:12.5px;color:var(--ink-soft);margin-top:5px;}
+
+/* prescription */
+.rx-card{
+  margin-top:8px;
+  border-radius:20px;
+  border:2px dashed var(--coral-dark);
+  background:#FFFCF3;
+  padding:18px 16px 14px;
+  position:relative;
+}
+.rx-title{
+  font-family:'Jua',sans-serif;font-size:15px;color:var(--coral-dark);
+  margin:0 0 10px;
+}
+.rx-item{
+  display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);
+  font-size:13.5px;line-height:1.5;
+}
+.rx-item:first-of-type{border-top:none;}
+.rx-item .pill{font-size:16px;flex-shrink:0;}
+.rx-item b{display:block;font-family:'Jua',sans-serif;font-size:13.5px;margin-bottom:2px;font-weight:normal;}
+.rx-sign{
+  text-align:right;font-family:'Jua',sans-serif;font-size:13px;
+  color:var(--ink-soft);margin-top:10px;
+}
+
+.footer-msg{
+  text-align:center;font-size:13.5px;color:var(--ink-soft);
+  margin:18px 0 16px;line-height:1.6;
+}
+
+.teacher-link-wrap{
+  text-align:center;margin-top:18px;
+}
+.teacher-link-wrap button{
+  font-family:'Gowun Dodum',sans-serif;
+  font-size:12.5px;color:var(--ink-soft);
+  background:none;border:none;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;
+  opacity:0.75;
+}
+.teacher-link-wrap button:hover{opacity:1;}
+
+/* ---------- modal ---------- */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(58,48,66,0.45);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;z-index:50;
+}
+.modal-card{
+  width:100%;max-width:320px;
+  background:var(--paper);
+  border:2px solid var(--ink);
+  border-radius:22px;
+  box-shadow:0 6px 0 var(--line);
+  padding:24px 22px;
+  text-align:center;
+}
+.modal-card h3{font-family:'Jua',sans-serif;font-size:17px;margin:4px 0 4px;}
+.modal-card p{font-size:13px;color:var(--ink-soft);margin:0 0 14px;}
+.modal-card input{
+  width:100%;font-family:'Gowun Dodum',sans-serif;font-size:18px;letter-spacing:4px;
+  text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);
+  outline:none;margin-bottom:8px;
+}
+.modal-card input:focus{border-color:var(--coral);}
+.modal-card input.shake{animation:shake .35s;border-color:var(--coral-dark);}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-6px);}
+  75%{transform:translateX(6px);}
+}
+.modal-error{font-size:12px;color:var(--coral-dark);min-height:16px;margin-bottom:6px;}
+.modal-btns{display:flex;gap:8px;margin-top:8px;}
+.modal-btns .btn{padding:11px;font-size:14px;}
+
+/* ---------- teacher dashboard ---------- */
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.dash-header h2{font-family:'Jua',sans-serif;font-size:18px;margin:0;}
+.dash-actions{display:flex;gap:8px;margin-bottom:16px;}
+.dash-actions button{
+  flex:1;font-family:'Jua',sans-serif;font-size:12.5px;
+  padding:9px;border-radius:12px;border:2px solid var(--line);
+  background:#FFFDF6;color:var(--ink-soft);cursor:pointer;
+}
+.dash-actions button:hover{border-color:var(--coral);color:var(--ink);}
+
+.dash-summary{
+  display:flex;gap:8px;margin-bottom:16px;
+}
+.dash-summary .stat{
+  flex:1;background:#FFF3E0;border-radius:14px;padding:10px 8px;text-align:center;
+}
+.dash-summary .stat b{display:block;font-family:'Jua',sans-serif;font-size:18px;color:var(--orange-dark);}
+.dash-summary .stat span{font-size:11px;color:var(--ink-soft);}
+
+.dash-list{max-height:480px;overflow-y:auto;padding-right:2px;}
+.dash-empty{text-align:center;font-size:13.5px;color:var(--ink-soft);padding:30px 10px;}
+
+.student-card{
+  border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;
+  background:#FFFDF6;cursor:pointer;
+}
+.student-card .row1{display:flex;justify-content:space-between;align-items:center;}
+.student-card .sname{font-family:'Jua',sans-serif;font-size:14.5px;}
+.student-card .sscore{font-family:'Jua',sans-serif;font-size:14px;color:var(--coral-dark);}
+.student-card .sdate{font-size:11px;color:var(--ink-soft);margin-top:2px;}
+.student-detail{
+  margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+  font-size:12.5px;line-height:1.6;display:none;
+}
+.student-detail.open{display:block;}
+.student-detail .mini-cat{display:flex;justify-content:space-between;margin-bottom:3px;}
+.student-detail .weak-item{margin-top:6px;padding-left:2px;}
+.student-detail .weak-item b{font-family:'Jua',sans-serif;font-weight:normal;display:block;}
+
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="clinic-sign">
+    <span class="badge-line">READING CLINIC</span>
+    <h1>🦉 부엉이 독서병원</h1>
+    <p>나의 읽기 습관, 오늘 건강검진 받아볼까요?</p>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="screen-start" class="card">
+    <div class="tape coral tape-tl"></div>
+    <div class="tape mint tape-tr"></div>
+    <div class="owl-wrap">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="68" rx="42" ry="40" fill="#F2E4C6"/>
+        <path d="M20 40 Q30 10 45 32 Z" fill="#E8933A"/>
+        <path d="M100 40 Q90 10 75 32 Z" fill="#E8933A"/>
+        <circle cx="42" cy="60" r="18" fill="#fff" stroke="#3A3042" stroke-width="2.5"/>
+        <circle cx="78" cy="60" r="18" fill="#fff" stroke="#3A3042" stroke-width="2.5"/>
+        <circle cx="42" cy="62" r="7" fill="#3A3042"/>
+        <circle cx="78" cy="62" r="7" fill="#3A3042"/>
+        <path d="M24 60 Q30 54 40 58" stroke="#3A3042" stroke-width="2" fill="none"/>
+        <path d="M96 60 Q90 54 80 58" stroke="#3A3042" stroke-width="2" fill="none"/>
+        <path d="M60 68 L54 80 L66 80 Z" fill="#E8933A"/>
+        <ellipse cx="60" cy="98" rx="20" ry="9" fill="#FFB347"/>
+        <path d="M46 96 h28 v10 a3 3 0 0 1 -3 3 h-22 a3 3 0 0 1 -3 -3 z" fill="#fff" stroke="#3A3042" stroke-width="2"/>
+        <path d="M50 100 h20 M50 104 h14" stroke="#DDD" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <p class="intro-text">
+      20가지 질문에 솔직하게 답해주면<br>
+      부엉이 원장님이 <b>딱 맞는 독서 처방전</b>을<br>내려드릴게요! 📋💊
+    </p>
+    <div class="name-field">
+      <label for="nameInput">이름(별명)을 알려주세요</label>
+      <input id="nameInput" type="text" placeholder="예: 책벌레 민준" maxlength="12">
+    </div>
+    <button class="btn" onclick="startQuiz()">검진 시작하기 🩺</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="screen-quiz" class="card hidden">
+    <div class="tape orange tape-tl"></div>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="progressLabel">1 / 20</span>
+        <span id="progressPercent">5%</span>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill" style="width:5%"></div></div>
+    </div>
+
+    <span id="stagePill" class="stage-pill 전">🔍 읽기 전</span>
+    <div class="q-number" id="qNumber">문진 1</div>
+    <p class="q-text" id="qText">문항이 표시됩니다.</p>
+
+    <div class="options" id="optionsWrap"></div>
+
+    <div class="quiz-nav">
+      <button class="btn ghost" id="backBtn" onclick="goBack()">← 이전 문항</button>
+      <span style="font-size:12px;color:var(--ink-soft)" id="hintText">답을 선택하면 자동으로 넘어가요</span>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="screen-result" class="card hidden">
+    <div class="tape mint tape-tl"></div>
+    <div class="tape coral tape-tr"></div>
+
+    <div class="result-header">
+      <div class="to" id="resultTo">OOO 학생의 검진 결과지</div>
+      <h2>📋 읽기 습관 건강검진 결과</h2>
+    </div>
+
+    <div class="score-row">
+      <div>
+        <div class="score-num" id="scoreNum">0<span>/40점</span></div>
+        <div style="font-size:12.5px;color:var(--ink-soft);margin-top:4px;" id="scoreSub">읽기 습관 종합 점수</div>
+      </div>
+      <div class="stamp" id="stampBox">배지</div>
+    </div>
+
+    <div class="section-title">📊 분야별 검진표</div>
+    <div id="catRows"></div>
+
+    <div class="section-title">🦉 원장님의 독서 처방전</div>
+    <div class="rx-card">
+      <div class="rx-title" id="rxTitle">맞춤 처방</div>
+      <div id="rxList"></div>
+      <div class="rx-sign">- 부엉이 원장 드림 🖋️</div>
+    </div>
+
+    <p class="footer-msg" id="footerMsg"></p>
+
+    <button class="btn secondary" onclick="restartQuiz()">🔄 다시 검진받기</button>
+  </div>
+
+  <!-- TEACHER DASHBOARD SCREEN -->
+  <div id="screen-teacher" class="card hidden">
+    <div class="dash-header">
+      <h2>👩‍🏫 교사용 대시보드</h2>
+      <button class="btn ghost" onclick="closeDashboard()">닫기 ✕</button>
+    </div>
+    <div class="dash-actions">
+      <button onclick="loadAndRenderDashboard()">🔄 새로고침</button>
+      <button onclick="deleteAllResults()">🗑️ 전체 결과 삭제</button>
+    </div>
+    <div class="dash-summary" id="dashSummary"></div>
+    <div class="dash-list" id="dashList">
+      <div class="dash-empty">불러오는 중...</div>
+    </div>
+  </div>
+
+  <div class="teacher-link-wrap">
+    <button onclick="openPasswordModal()">👩‍🏫 교사용 대시보드 보기</button>
+  </div>
+
+</div>
+
+<!-- PASSWORD MODAL -->
+<div id="passwordModal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <h3>🔒 교사 인증</h3>
+    <p>대시보드를 보려면 비밀번호를 입력하세요.</p>
+    <input id="pwInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••">
+    <div class="modal-error" id="pwError"></div>
+    <div class="modal-btns">
+      <button class="btn secondary" onclick="closePasswordModal()">취소</button>
+      <button class="btn" onclick="checkPassword()">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  {id:1, stage:'전', text:'읽기 전에 나의 읽기 목적을 확인한다.', tip:'"이 글을 왜 읽지?" 스스로 물어보고 시작해보세요. 재미로? 공부로? 정보를 찾으려고? 목적을 알면 읽는 방법이 달라져요.'},
+  {id:2, stage:'전', text:'읽을 책(글)을 고를 때, 읽기 목적을 고려한다.', tip:'책을 고르기 전에 목적에 딱 맞는 책인지 표지와 소개 글을 먼저 확인해보세요.'},
+  {id:3, stage:'전', text:'어떤 종류의 글이냐에 따라 읽는 속도나 접근 방법이 다르다.', tip:'이야기책은 편안하게 쭉쭉, 설명하는 글은 천천히 꼼꼼하게! 글의 종류에 맞춰 속도를 바꿔보세요.'},
+  {id:4, stage:'전', text:'읽기 전에 대략적으로 훑어본다.', tip:'책을 펼치기 전에 전체를 휙 넘겨보며 분량과 분위기를 먼저 살펴보세요.'},
+  {id:5, stage:'전', text:'제목, 목차, 주요 단어, 사진 등을 살펴보며 내용을 예측해 본다.', tip:'제목과 그림만 보고 "무슨 내용일까?" 상상해보는 예측 게임을 해보세요.'},
+  {id:6, stage:'전', text:'읽을 내용과 관련된 배경지식이나 경험을 미리 떠올려 본다.', tip:'"나는 이것에 대해 뭘 알고 있지?" 미리 생각해두면 이해가 훨씬 쉬워져요.'},
+  {id:7, stage:'중', text:'읽을 때 이해되지 않는 부분은 표시해 두었다가 다시 한 번 천천히 읽어 본다.', tip:'헷갈리는 문장엔 연필로 물음표(?)를 그려두고, 나중에 천천히 다시 읽어보세요.'},
+  {id:8, stage:'중', text:'읽으면서 중요한 사항에 표시하거나 메모한다.', tip:'형광펜이나 포스트잇으로 중요한 문장에 표시하는 습관을 만들어보세요.'},
+  {id:9, stage:'중', text:'읽으면서 필요한 경우 사전, 인터넷 등 참고 자료나 도구를 활용한다.', tip:'모르는 단어가 나오면 바로 국어사전이나 인터넷으로 뜻을 찾아보세요.'},
+  {id:10, stage:'중', text:'읽으면서 중요한 부분과 그렇지 않은 부분을 구분한다.', tip:'"이 문장이 꼭 필요할까?" 생각하며 핵심 문장과 예시 문장을 구분해보세요.'},
+  {id:11, stage:'중', text:'읽으면서 미리 예측한 내용이 맞는지 확인한다.', tip:'처음에 예상했던 내용과 실제 내용이 같은지 비교하는 재미를 느껴보세요.'},
+  {id:12, stage:'중', text:'글 내용을 추론하며 읽는다.', tip:'글에 직접 나오지 않아도 "다음엔 어떻게 될까?" 상상하며 읽어보세요.'},
+  {id:13, stage:'후', text:'읽은 후에 내용을 요약하거나 정리한다.', tip:'책을 덮은 후 딱 3문장으로 요약해보는 연습을 해보세요.'},
+  {id:14, stage:'후', text:'읽은 내용을 이해했는지 스스로 질문과 답을 만들어 본다.', tip:'"가장 기억에 남는 장면은?" 같은 질문을 스스로 만들고 답해보세요.'},
+  {id:15, stage:'후', text:'읽으면서 공감하거나 비판하며 읽는다.', tip:'주인공 마음에 공감해보거나 "나라면 다르게 했을 텐데" 생각해보세요.'},
+  {id:16, stage:'후', text:'글쓴이의 생각과 나의 생각을 서로 비교해 본다.', tip:'글쓴이의 생각과 내 생각이 어떻게 다른지 노트에 짧게 적어보세요.'},
+  {id:17, stage:'후', text:'읽은 내용을 다른 책이나 강의 중에 들은 내용과 연결하여 생각한다.', tip:'예전에 읽은 책이나 수업 시간에 배운 것과 연결지어 생각해보세요.'},
+  {id:18, stage:'중', text:'읽기 과정을 스스로 점검하고 조정하면서 읽는다.', tip:'읽는 중간중간 "내가 지금 잘 이해하고 있나?" 스스로 점검해보세요.'},
+  {id:19, stage:'후', text:'읽은 내용을 나의 삶에 적용할 수 있는지 생각해 본다.', tip:'읽은 내용을 내 생활에서 어떻게 써먹을 수 있을지 떠올려보세요.'},
+  {id:20, stage:'후', text:'읽은 후에 읽기 목적에 비추어 책(글)을 적절하게 선택하였는지 확인한다.', tip:'다 읽고 나서 "이 책이 내 목적에 딱 맞았나?" 돌아보는 습관을 만들어보세요.'}
+];
+
+const OPTIONS = [
+  {label:'네, 항상 그래요!', emoji:'😄', score:2},
+  {label:'가끔 그래요', emoji:'🙂', score:1},
+  {label:'아니요, 잘 안 해요', emoji:'😅', score:0}
+];
+
+const STAGE_INFO = {
+  '전': {label:'읽기 전 준비운동', icon:'🔍', color:'coral',
+    low:'책을 펴기 전에 표지와 목차를 5분만 훑어보는 습관부터 시작해보세요. 운동 전 스트레칭처럼, 준비운동이 독서를 더 쉽게 만들어줘요!',
+    mid:'준비는 곧잘 하고 있어요! 목차 훑어보기와 배경지식 떠올리기를 조금 더 습관화하면 완벽해요.',
+    high:'읽기 전 준비가 아주 훌륭해요! 이 습관이 독서를 훨씬 쉽고 재미있게 만들어줘요 👏'},
+  '중': {label:'읽는 중 집중력', icon:'📖', color:'orange',
+    low:'읽으면서 중요한 문장에 밑줄 긋고, 모르는 단어는 바로 표시해두는 연습을 해보세요. 이해가 훨씬 잘 될 거예요!',
+    mid:'집중해서 잘 읽고 있어요! 예측 확인하기, 추론하며 읽기를 조금만 더 신경 써보세요.',
+    high:'읽는 동안 집중력과 이해 점검이 아주 훌륭해요! 진짜 능동적인 독서가예요 👏'},
+  '후': {label:'읽은 후 마무리', icon:'🧠', color:'mint',
+    low:'책을 덮은 후 3줄 요약을 써보는 습관을 만들어보세요. 오늘 읽은 내용이 오래오래 기억에 남을 거예요!',
+    mid:'마무리도 잘하고 있어요! 내 생각과 글쓴이 생각을 비교해보는 연습을 더해보세요.',
+    high:'읽은 후 정리와 성찰이 아주 훌륭해요! 책 한 권을 온전히 내 것으로 만들고 있네요 👏'}
+};
+
+const BADGES = [
+  {min:0, max:13, name:'새싹 독서가', icon:'🌱', color:'#4ECDC4'},
+  {min:14, max:26, name:'무럭무럭 독서가', icon:'🌿', color:'#FFB347'},
+  {min:27, max:40, name:'독서왕', icon:'👑', color:'#FF8FA3'}
+];
+
+let answers = new Array(ITEMS.length).fill(null);
+let current = 0;
+let userName = '';
+
+function $(id){return document.getElementById(id);}
+
+function startQuiz(){
+  userName = $('nameInput').value.trim() || '친구';
+  $('screen-start').classList.add('hidden');
+  $('screen-quiz').classList.remove('hidden');
+  current = 0;
+  answers = new Array(ITEMS.length).fill(null);
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const item = ITEMS[current];
+  const total = ITEMS.length;
+
+  $('progressLabel').textContent = (current+1) + ' / ' + total;
+  const pct = Math.round(((current+1)/total)*100);
+  $('progressPercent').textContent = pct + '%';
+  $('progressFill').style.width = pct + '%';
+
+  const pill = $('stagePill');
+  pill.className = 'stage-pill ' + item.stage;
+  pill.textContent = STAGE_INFO[item.stage].icon + ' ' + STAGE_INFO[item.stage].label.replace('읽기 ','').replace('읽는 ','').replace('읽은 ','');
+  pill.textContent = STAGE_INFO[item.stage].icon + ' ' + (item.stage === '전' ? '읽기 전' : item.stage === '중' ? '읽는 중' : '읽은 후');
+
+  $('qNumber').textContent = '문진 ' + (current+1);
+  $('qText').textContent = item.text;
+
+  const wrap = $('optionsWrap');
+  wrap.innerHTML = '';
+  OPTIONS.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn' + (answers[current] === opt.score ? ' selected' : '');
+    btn.innerHTML = '<span class="em">'+opt.emoji+'</span><span>'+opt.label+'</span>';
+    btn.onclick = () => selectAnswer(opt.score);
+    wrap.appendChild(btn);
+  });
+
+  $('backBtn').style.visibility = current === 0 ? 'hidden' : 'visible';
+  $('hintText').textContent = current === total-1 ? '마지막 문항이에요!' : '답을 선택하면 자동으로 넘어가요';
+}
+
+function selectAnswer(score){
+  answers[current] = score;
+  const total = ITEMS.length;
+  renderQuestion();
+  setTimeout(() => {
+    if(current < total-1){
+      current++;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }, 320);
+}
+
+function goBack(){
+  if(current > 0){
+    current--;
+    renderQuestion();
+  }
+}
+
+function showResult(){
+  $('screen-quiz').classList.add('hidden');
+  $('screen-result').classList.remove('hidden');
+
+  $('resultTo').textContent = userName + ' 학생의 검진 결과지';
+
+  const total = answers.reduce((a,b)=>a+(b||0),0);
+  const maxTotal = ITEMS.length * 2;
+  $('scoreNum').innerHTML = total + '<span>/' + maxTotal + '점</span>';
+
+  const badge = BADGES.find(b => total >= b.min && total <= b.max);
+  const stamp = $('stampBox');
+  stamp.textContent = badge.icon + ' ' + badge.name;
+  stamp.style.borderColor = badge.color;
+  stamp.style.color = badge.color;
+
+  // category scores
+  const stages = ['전','중','후'];
+  const catData = {};
+  stages.forEach(s => {
+    const idxs = ITEMS.map((it,i)=>it.stage===s?i:null).filter(i=>i!==null);
+    const sum = idxs.reduce((a,i)=>a+(answers[i]||0),0);
+    const max = idxs.length*2;
+    catData[s] = {sum, max, pct: Math.round((sum/max)*100), idxs};
+  });
+
+  const catRows = $('catRows');
+  catRows.innerHTML = '';
+  stages.forEach(s => {
+    const info = STAGE_INFO[s];
+    const d = catData[s];
+    const row = document.createElement('div');
+    row.className = 'cat-row';
+    const level = d.pct >= 80 ? 'high' : d.pct >= 50 ? 'mid' : 'low';
+    row.innerHTML = `
+      <div class="cat-top">
+        <span class="label">${info.icon} ${info.label}</span>
+        <span>${d.sum}/${d.max}점</span>
+      </div>
+      <div class="cat-track"><div class="cat-fill ${s}" style="width:0%" data-pct="${d.pct}"></div></div>
+      <div class="cat-note">${info[level]}</div>
+    `;
+    catRows.appendChild(row);
+  });
+
+  setTimeout(() => {
+    document.querySelectorAll('.cat-fill').forEach(el => {
+      el.style.width = el.getAttribute('data-pct') + '%';
+    });
+  }, 60);
+
+  // prescription: weakest items
+  const scored = ITEMS.map((it,i) => ({...it, score: answers[i] ?? 0}));
+  const weak = scored.filter(it => it.score <= 1).sort((a,b)=> a.score - b.score).slice(0,5);
+
+  const rxTitle = $('rxTitle');
+  const rxList = $('rxList');
+  rxList.innerHTML = '';
+
+  if(weak.length === 0){
+    rxTitle.textContent = '축하해요! 특별 처방이 필요 없어요 🎉';
+    rxList.innerHTML = '<div class="rx-item"><span class="pill">🏅</span><div>모든 항목을 골고루 잘 실천하고 있어요. 지금처럼 꾸준히 읽으며 습관을 이어가 보세요!</div></div>';
+  } else {
+    rxTitle.textContent = userName + ' 학생을 위한 맞춤 처방 ' + weak.length + '가지';
+    weak.forEach(it => {
+      const div = document.createElement('div');
+      div.className = 'rx-item';
+      div.innerHTML = `<span class="pill">💊</span><div><b>[${it.stage}] ${it.text}</b>${it.tip}</div>`;
+      rxList.appendChild(div);
+    });
+  }
+
+  // footer message based on weakest category
+  const weakestCat = stages.reduce((a,b)=> catData[a].pct <= catData[b].pct ? a : b);
+  const footer = $('footerMsg');
+  if(total >= 34){
+    footer.textContent = '와, 정말 훌륭한 독서 습관이에요! 지금처럼 계속 실천하면서 다음 검진 때 또 만나요 🦉📚';
+  } else {
+    footer.textContent = '특히 "' + STAGE_INFO[weakestCat].label + '" 부분을 조금만 더 신경 쓰면, 훨씬 더 튼튼한 독서 근육이 생길 거예요! 다음 검진 때 또 만나요 🦉';
+  }
+
+  // save to shared storage for teacher dashboard
+  const resultObj = {
+    name: userName,
+    timestamp: Date.now(),
+    total: total,
+    maxTotal: maxTotal,
+    badgeName: badge.icon + ' ' + badge.name,
+    categories: {
+      '전': {sum: catData['전'].sum, max: catData['전'].max, pct: catData['전'].pct},
+      '중': {sum: catData['중'].sum, max: catData['중'].max, pct: catData['중'].pct},
+      '후': {sum: catData['후'].sum, max: catData['후'].max, pct: catData['후'].pct}
+    },
+    weakItems: weak.map(it => ({stage: it.stage, text: it.text}))
+  };
+  saveResult(resultObj);
+}
+
+/* ================= shared storage: results ================= */
+async function saveResult(resultObj){
+  try{
+    const id = 'result:' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+    await window.storage.set(id, JSON.stringify(resultObj), true);
+  }catch(e){
+    console.error('결과 저장 실패:', e);
+  }
+}
+
+async function loadAllResults(){
+  try{
+    const listRes = await window.storage.list('result:', true);
+    const keys = (listRes && listRes.keys) ? listRes.keys : [];
+    const items = [];
+    for(const k of keys){
+      try{
+        const r = await window.storage.get(k, true);
+        if(r && r.value){
+          const parsed = JSON.parse(r.value);
+          parsed._key = k;
+          items.push(parsed);
+        }
+      }catch(e){ /* skip broken entry */ }
+    }
+    items.sort((a,b) => b.timestamp - a.timestamp);
+    return items;
+  }catch(e){
+    console.error('결과 불러오기 실패:', e);
+    return [];
+  }
+}
+
+/* ================= teacher password modal ================= */
+let teacherUnlocked = false;
+const TEACHER_PASSWORD = '0414';
+
+function openPasswordModal(){
+  $('pwInput').value = '';
+  $('pwError').textContent = '';
+  $('passwordModal').classList.remove('hidden');
+  setTimeout(() => $('pwInput').focus(), 50);
+}
+function closePasswordModal(){
+  $('passwordModal').classList.add('hidden');
+}
+function checkPassword(){
+  const val = $('pwInput').value.trim();
+  if(val === TEACHER_PASSWORD){
+    teacherUnlocked = true;
+    closePasswordModal();
+    openDashboard();
+  } else {
+    $('pwError').textContent = '비밀번호가 올바르지 않아요.';
+    const input = $('pwInput');
+    input.classList.remove('shake');
+    void input.offsetWidth;
+    input.classList.add('shake');
+  }
+}
+document.addEventListener('keydown', (e) => {
+  const modal = $('passwordModal');
+  if(modal && !modal.classList.contains('hidden') && e.key === 'Enter'){
+    checkPassword();
+  }
+});
+
+/* ================= teacher dashboard ================= */
+function openDashboard(){
+  ['screen-start','screen-quiz','screen-result'].forEach(id => $(id).classList.add('hidden'));
+  $('screen-teacher').classList.remove('hidden');
+  loadAndRenderDashboard();
+}
+function closeDashboard(){
+  $('screen-teacher').classList.add('hidden');
+  $('screen-start').classList.remove('hidden');
+}
+
+async function loadAndRenderDashboard(){
+  $('dashList').innerHTML = '<div class="dash-empty">불러오는 중...</div>';
+  $('dashSummary').innerHTML = '';
+  const items = await loadAllResults();
+  renderDashboardSummary(items);
+  renderDashboardList(items);
+}
+
+function renderDashboardSummary(items){
+  const box = $('dashSummary');
+  if(items.length === 0){ box.innerHTML = ''; return; }
+  const avg = Math.round(items.reduce((a,b)=>a+b.total,0) / items.length);
+  const stages = ['전','중','후'];
+  const stageAvg = {};
+  stages.forEach(s => {
+    stageAvg[s] = Math.round(items.reduce((a,b)=>a + (b.categories?.[s]?.pct || 0),0) / items.length);
+  });
+  const weakest = stages.reduce((a,b)=> stageAvg[a] <= stageAvg[b] ? a : b);
+  box.innerHTML = `
+    <div class="stat"><b>${items.length}</b><span>총 응답 수</span></div>
+    <div class="stat"><b>${avg}점</b><span>평균 점수(/40)</span></div>
+    <div class="stat"><b>${STAGE_INFO[weakest].icon} ${weakest}</b><span>학급 취약 영역</span></div>
+  `;
+}
+
+function renderDashboardList(items){
+  const list = $('dashList');
+  if(items.length === 0){
+    list.innerHTML = '<div class="dash-empty">아직 제출된 결과가 없어요.<br>학생이 검진을 완료하면 여기에 나타나요 🦉</div>';
+    return;
+  }
+  list.innerHTML = '';
+  items.forEach((it, idx) => {
+    const date = new Date(it.timestamp);
+    const dateStr = (date.getMonth()+1) + '/' + date.getDate() + ' ' + String(date.getHours()).padStart(2,'0') + ':' + String(date.getMinutes()).padStart(2,'0');
+    const card = document.createElement('div');
+    card.className = 'student-card';
+    const catLine = ['전','중','후'].map(s => `<div class="mini-cat"><span>${STAGE_INFO[s].icon} ${s}</span><span>${it.categories?.[s]?.pct ?? 0}%</span></div>`).join('');
+    const weakLines = (it.weakItems && it.weakItems.length > 0)
+      ? it.weakItems.map(w => `<div class="weak-item"><b>[${w.stage}]</b>${w.text}</div>`).join('')
+      : '<div class="weak-item">특별한 취약 항목 없음 🎉</div>';
+    card.innerHTML = `
+      <div class="row1">
+        <span class="sname">${escapeHtml(it.name || '이름없음')} · ${it.badgeName || ''}</span>
+        <span class="sscore">${it.total}/${it.maxTotal}점</span>
+      </div>
+      <div class="sdate">${dateStr} 제출</div>
+      <div class="student-detail" id="detail-${idx}">
+        ${catLine}
+        <div class="weak-item" style="margin-top:8px;font-family:'Jua',sans-serif;">낮은 항목:</div>
+        ${weakLines}
+      </div>
+    `;
+    card.onclick = () => {
+      $('detail-'+idx).classList.toggle('open');
+    };
+    list.appendChild(card);
+  });
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+async function deleteAllResults(){
+  if(!confirm('정말 모든 학생의 결과를 삭제할까요? 이 작업은 되돌릴 수 없어요.')) return;
+  try{
+    const listRes = await window.storage.list('result:', true);
+    const keys = (listRes && listRes.keys) ? listRes.keys : [];
+    for(const k of keys){
+      try{ await window.storage.delete(k, true); }catch(e){}
+    }
+    loadAndRenderDashboard();
+  }catch(e){
+    console.error('삭제 실패:', e);
+    alert('삭제 중 문제가 발생했어요.');
+  }
+}
+
+function restartQuiz(){
+  $('screen-result').classList.add('hidden');
+  $('screen-start').classList.remove('hidden');
+  answers = new Array(ITEMS.length).fill(null);
+  current = 0;
+}
+</script>
+</body>
+</html>
